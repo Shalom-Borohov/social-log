@@ -34,7 +34,7 @@ function NoFamilyYet() {
   return (
     <div className="friends-empty">
       <p>{FRIENDS_COPY.noFamilyYet}</p>
-      <IonButton routerLink={circleSettingsPath(FAMILY_CIRCLE_ID)}>{FRIENDS_COPY.pickFamily}</IonButton>
+      <IonButton className="ion-activatable-instant" routerLink={circleSettingsPath(FAMILY_CIRCLE_ID)}>{FRIENDS_COPY.pickFamily}</IonButton>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { dayButton, openCalendar, selectedDays, store } from '../helpers/calendar'
+import { dayButton, dayButtons, openCalendar, selectedDays, store } from '../helpers/calendar'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
 import { buttonByLabel } from '../helpers/ionic'
@@ -20,6 +20,15 @@ const EMPTY_DAY_NOTE = 'אין מפגשים ביום הזה'
 describe('a day on the calendar', () => {
   beforeEach(resetDb)
   freezeDate(new Date(2026, 10, 5, 10).getTime())
+
+  it('takes Ionic’s pressed state on the frame of the press, and a swipe that starts on it lets go of the press', async () => {
+    await openCalendar()
+
+    const days = dayButtons()
+
+    expect(days).not.toHaveLength(0)
+    days.forEach((day) => expect(day).toHaveClass('ion-activatable', 'ion-activatable-instant'))
+  })
 
   it('opens on today when today has meetups, newest first', async () => {
     await store({

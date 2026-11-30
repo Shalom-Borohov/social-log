@@ -2,6 +2,16 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.11.2',
+    features: [],
+    fixes: [
+      'כפתור + כבר לא מסתיר את כפתור העדכון',
+      'כפתורים מגיבים כשלוחצים עליהם',
+      'פס העדכון מעוגל כמו שאר הפסים',
+      'VoiceOver מקריא בעברית את הידית של מה חדש',
+    ],
+  },
+  {
     version: '1.11.0',
     features: ['אפשר לרשום כמה מקומות במפגש אחד, למשל אם עברתם ממקום למקום'],
     fixes: [],

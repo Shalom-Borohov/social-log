@@ -103,6 +103,23 @@ Personal iPhone PWA for logging meetups with friends: who, when, where, how long
     - **Saved places:** the order "most recently used first" (decision 29) counts every place of a meetup. Renaming (decision 30) renames the place wherever it is in a meetup, and a place the meetup would then list twice is listed once.
     - **Data:** the first place stays in `place` and the rest go in an optional `laterPlaces`, so older backups import unchanged. An empty later place is refused like an empty place (decision 19).
     - Why: issue #43, "we were at one place and then went to another". The user chose a first pick that still moves on, so a one-place meetup stays one tap; places worded like names, which is short and reads naturally in the sentence; and a split offer when typing, as on מי and מה עשינו.
+53. **Version line (added 2026-11-30, clarifies 48 and assumption 16; #57):** the bottom of הגדרות reads "גרסה <version> · עודכנה <build date and time>", as in תפילות decision 22.
+    - Why: #57's unslop audit flagged the build time (rule XP-34: no build identifiers on screen). The owner kept it on purpose, because a deploy that doesn't raise the version (CI, docs, Dependabot) can only be seen on the phone by its time.
+54. **Press feedback (added 2026-11-30; #57):** every button answers a press on the same frame.
+    - Buttons, chips, slots, day cells and orbit bubbles scale to 0.96 over 150 ms, on the ease-out curve `cubic-bezier(0.32, 0.72, 0, 1)`.
+    - One of the app's own buttons wider than 200px at the moment of the press changes colour instead, because 4% of a wide surface is a jump. Every such button is measured when it is pressed, so this covers the nudge card, the main action and the recovery buttons, and also chips and sentence slots stretched across a row.
+    - Day cells take Ionic's pressed state at once, so a swipe that starts on a day lets go of the press. Disabled days don't respond.
+    - Toolbar, clear, alert and action-sheet buttons, and Ionic's list rows, keep Ionic's own dim.
+    - The pressed fill of an ink button is `#2C3147` in light mode, so it can be seen.
+    - With reduced motion on, the scale stays and only the glide goes.
+    - Why: #57. Buttons gave no feedback on press (rule KR-10), because the app clears the tap highlight and the old pressed ink was 1.03:1 against ink. The values are the owner's motion standard. The owner chose to have chips and slots scale only while narrow.
+55. **Update bar, log corners, edit ring, sheet handle, report notes (added 2026-11-30, extends 12, 22, 47 and 48; #57):**
+    - **Update bar:** the "גרסה חדשה זמינה" bar floats like the tab bar: rounded, the surface colour, 16px from the sides and 8px from the page above, with no line on top. The + stays on the tab bar's line while the bar shows.
+    - **Log corners:** the panel's corners come from its pill button: the panel is 46px (half the 56px button plus the 18px padding) and the rating tiles are 28px (46 minus 18).
+    - **Edit ring:** in עריכה the removable chips keep their 1.5px ring as well as the ✕, because it is what sets them apart from chips that can't be tapped there.
+    - **Sheet handle:** VoiceOver reads the מה חדש sheet's drag handle as "שינוי גודל החלון" instead of Ionic's English label.
+    - **Report notes:** in the דיווח sheet, the note that a report is too long sits above פתיחה ב-GitHub, where it is read before the tap. The note that GitHub may not have opened sits below the button, so it appears where the eye is after the tap and doesn't push the button down. Each is read out as a status.
+    - Why: #57's unslop audit. The update bar was the only square band in the app (rule DEC-2 and the rounded-corners rule), and the + rose off the tab bar and covered עדכון while the bar showed. The panel's radii were picked by eye (rule KR-1). The ring and the handle were owner choices.
 
 ## Assumptions (accepted by the user)
 

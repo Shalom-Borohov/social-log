@@ -22,9 +22,11 @@ import './theme.css'
 
 import { App } from './App'
 import { startAppearance } from './appearance/applyAppearance'
+import { listenForPresses } from './press/widePresses'
 
 startAppearance()
 setupIonicReact({ mode: 'ios' })
+listenForPresses(document)
 
 navigator.storage?.persist?.()
 

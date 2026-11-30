@@ -53,8 +53,16 @@
   font-weight: 700;
 }
 
+.calendar-day:active {
+  scale: none;
+}
+
+.calendar-day.ion-activated:not(:disabled) {
+  scale: var(--press-scale);
+}
+
 .calendar-day[aria-pressed='true'] {
-  border: 3px solid var(--app-ground);
+  box-shadow: inset 0 0 0 3px var(--app-ground);
   outline: 3px solid var(--app-ink);
   outline-offset: -1px;
 }

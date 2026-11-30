@@ -37,6 +37,7 @@
   background: var(--ion-color-primary);
   color: var(--ion-color-primary-contrast);
   font-weight: 600;
+  --press-fill: var(--ion-color-primary-shade);
 }
 
 .recovery .recovery-destructive {

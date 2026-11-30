@@ -5,7 +5,7 @@
   --ion-color-primary-rgb: 20, 26, 51;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #12172d;
+  --ion-color-primary-shade: #2c3147;
   --ion-color-primary-tint: #2c3147;
 
   --ion-background-color: #eef2f9;
@@ -36,6 +36,10 @@
   --radius-cell: 16px;
   --radius-card: 24px;
   --radius-pill: 999px;
+
+  --press-scale: 0.96;
+  --press-duration: 150ms;
+  --press-curve: cubic-bezier(0.32, 0.72, 0, 1);
 
   --status-bar-strip: 12px;
 }
@@ -108,13 +112,52 @@ body {
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  font-variant-numeric: tabular-nums;
 }
 
 input,
 textarea {
   -webkit-user-select: text;
   user-select: text;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--app-muted);
+  opacity: 1;
+}
+
+p,
+li,
+.list-footer {
+  text-wrap: pretty;
+}
+
+:where(button),
+ion-button {
+  transition: scale var(--press-duration) var(--press-curve);
+}
+
+:where(button:not(:disabled)):active {
+  scale: var(--press-scale);
+}
+
+:where(ion-alert, ion-action-sheet) button:active {
+  scale: none;
+}
+
+button[data-wide-press]:not(:disabled, :where(ion-alert, ion-action-sheet) *):active {
+  scale: none;
+  background: var(--press-fill, var(--app-ring));
+}
+
+ion-button.ion-activated:not([fill='clear'], [expand='block'], .in-buttons) {
+  scale: var(--press-scale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-duration: 0ms;
+  }
 }
 
 ion-toolbar {

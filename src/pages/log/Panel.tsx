@@ -1,3 +1,5 @@
+import { IonIcon } from '@ionic/react'
+import { close } from 'ionicons/icons'
 import { type ReactNode, useId } from 'react'
 import { LOG_COPY } from './copy'
 
@@ -42,7 +44,7 @@ export function RemoveChip({ label, removeLabel, onRemove }: RemoveChipProps) {
   return (
     <button type="button" className="log-chip log-chip-remove" aria-label={removeLabel} onClick={onRemove}>
       {label}
-      <span aria-hidden="true">✕</span>
+      <IonIcon icon={close} aria-hidden="true" />
     </button>
   )
 }
