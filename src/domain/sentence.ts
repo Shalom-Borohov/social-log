@@ -36,12 +36,13 @@ function joinNames(names: string[]): string {
 export const samePeople = (personIds: string[], otherIds: string[]) =>
   personIds.length === otherIds.length && otherIds.every((otherId) => personIds.includes(otherId))
 
-export const sameMembers = (personIds: string[], group: Group) => samePeople(personIds, group.memberIds)
+export const storedMembers = (group: Group, people: Person[]) =>
+  group.memberIds.filter((memberId) => people.some((person) => person.id === memberId))
 
 export function peopleLabel(personIds: string[], people: Person[], groups: Group[], groupId?: string): string {
   const group = groups.find((candidate) => candidate.id === groupId)
 
-  if (group && sameMembers(personIds, group)) {
+  if (group && samePeople(personIds, storedMembers(group, people))) {
     return group.name
   }
 

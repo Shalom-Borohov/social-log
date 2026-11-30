@@ -6,7 +6,7 @@ import { stubShare } from '../helpers/backupFile'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
 import { aMeetup, aPerson } from '../helpers/meetups'
-import { alertMessage, alertShown, overlaysSettled, toasts } from '../helpers/overlays'
+import { alertHeader, alertMessage, alertShown, overlaysSettled, toasts } from '../helpers/overlays'
 import { renderAt } from '../helpers/renderAt'
 
 const unratedMeetup = JSON.parse(
@@ -50,6 +50,16 @@ describe('exporting a backup', () => {
 
     expect(share).toHaveBeenCalledOnce()
     expect(alertMessage()).toBe(ONE_BAD)
+  })
+
+  it('names the bad-record alert for VoiceOver', async () => {
+    await db.meetups.put(unratedMeetup)
+    stubShare(() => Promise.resolve())
+
+    await exportUntilAlert()
+
+    expect(alertHeader()).toBe('ייצוא גיבוי')
+    expect(screen.getByRole('alertdialog', { hidden: true })).toHaveAccessibleName('ייצוא גיבוי')
   })
 
   it('counts bad records across people and meetups', async () => {

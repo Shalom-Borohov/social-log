@@ -13,7 +13,11 @@ export function useExportBackup() {
     }
 
     if (badRecords > 0) {
-      void presentAlert({ message: COMMON_COPY.badRecordsInBackup(badRecords), buttons: [COMMON_COPY.ok] })
+      void presentAlert({
+        header: COMMON_COPY.exportBackup,
+        message: COMMON_COPY.badRecordsInBackup(badRecords),
+        buttons: [COMMON_COPY.ok],
+      })
     }
   })
 }
