@@ -1,4 +1,7 @@
 .log-screen {
+  --log-main-action-height: 56px;
+  --log-panel-padding: 18px;
+  --log-panel-radius: calc(var(--log-main-action-height) / 2 + var(--log-panel-padding));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -48,9 +51,9 @@
 .log-slot {
   max-width: 100%;
   min-height: 54px;
-  padding: 0 22px;
+  padding: 0 19px;
   overflow: hidden;
-  border: 0;
+  border: 3px solid transparent;
   border-radius: var(--radius-pill);
   font: inherit;
   font-size: 30px;
@@ -66,14 +69,16 @@
 }
 
 .log-slot-empty {
-  border: 2.5px dashed var(--app-outline);
+  border-style: dashed;
+  border-color: var(--app-outline);
   background: transparent;
   color: var(--app-muted);
   font-weight: 500;
 }
 
 .log-slot[aria-current='step'] {
-  border: 3px dashed var(--app-ink);
+  border-style: dashed;
+  border-color: var(--app-ink);
   background: var(--app-slot-active);
   color: var(--app-ink);
   font-weight: 700;
@@ -92,8 +97,8 @@
   flex-direction: column;
   gap: 14px;
   margin: auto 8px 0;
-  padding: 20px 18px 18px;
-  border-radius: 30px;
+  padding: 20px var(--log-panel-padding) var(--log-panel-padding);
+  border-radius: var(--log-panel-radius);
   background: var(--app-surface);
   color: var(--app-ink);
 }
@@ -138,6 +143,7 @@
 .log-chip[aria-pressed='true'] {
   background: var(--app-ink);
   color: var(--app-on-ink);
+  --press-fill: var(--ion-color-primary-shade);
   font-weight: 700;
 }
 
@@ -155,7 +161,7 @@
   gap: 4px;
   min-height: 68px;
   border: 0;
-  border-radius: 22px;
+  border-radius: calc(var(--log-panel-radius) - var(--log-panel-padding));
   background: var(--rating);
   color: var(--rating-text);
   font: inherit;
@@ -181,11 +187,12 @@
 .log-main-action {
   flex-shrink: 0;
   width: 100%;
-  min-height: 56px;
+  min-height: var(--log-main-action-height);
   border: 0;
-  border-radius: 28px;
+  border-radius: var(--radius-pill);
   background: var(--app-ink);
   color: var(--app-on-ink);
+  --press-fill: var(--ion-color-primary-shade);
   font: inherit;
   font-size: 19px;
   font-weight: 700;

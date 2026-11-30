@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { saveSeenVersion } from '../../src/appUpdate/seenVersion'
 import { resetDb } from '../helpers/db'
 import { expectInOrder } from '../helpers/ionic'
-import { modalName } from '../helpers/overlays'
+import { modalHandleName, modalName } from '../helpers/overlays'
 import { renderAt } from '../helpers/renderAt'
 
 vi.mock('../../src/appUpdate/changelog', () => ({
@@ -78,6 +78,15 @@ describe('what’s new after an update', () => {
 
     await waitFor(() => expect(modalName(change)).toBe('מה חדש'))
     expect(change.closest('ion-modal')).not.toHaveAttribute('aria-label')
+  })
+
+  it('names the drag handle in Hebrew for VoiceOver', async () => {
+    saveSeenVersion(OLDEST_SEEN)
+    renderAt('/tabs/calendar')
+
+    const change = await screen.findByText('פס עדכון')
+
+    await waitFor(() => expect(modalHandleName(change)).toBe('שינוי גודל החלון'))
   })
 })
 

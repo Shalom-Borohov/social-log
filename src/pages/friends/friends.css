@@ -96,6 +96,7 @@
   color: var(--app-ink);
   font-family: inherit;
   text-align: start;
+  --press-fill: var(--app-slot-active);
 }
 
 .nudge-title {

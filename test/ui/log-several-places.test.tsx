@@ -142,6 +142,17 @@ describe('several places', () => {
     expect(screen.queryByRole('button', { name: 'הסרה: בטיילת' })).not.toBeInTheDocument()
     expect(await findButton('בטיילת')).toBeDisabled()
   })
+
+  it('draws the ✕ on a removable place with the same icon as the close button', async () => {
+    await pickThenComeBack('בטיילת')
+
+    await tap('עריכה')
+
+    const removeChip = await findButton('הסרה: בים')
+
+    expect(removeChip.querySelector('ion-icon[aria-hidden="true"]')).toBeInTheDocument()
+    expect(removeChip).toHaveTextContent(/^בים$/)
+  })
 })
 
 describe('editing a meetup with several places', () => {
