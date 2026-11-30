@@ -3,7 +3,7 @@ import { joinCircle } from '../../data/circles'
 import { addPerson } from '../../data/repo'
 import { chipPeople } from '../../domain/circles'
 import { GROUP_MINIMUM, groupSuggestion } from '../../domain/groupSuggestion'
-import { peopleLabel, sameMembers } from '../../domain/sentence'
+import { peopleLabel, samePeople, storedMembers } from '../../domain/sentence'
 import type { Circle, Group, Meetup, Person } from '../../domain/types'
 import { useSave } from '../../hooks/useSave'
 import { LOG_COPY } from './copy'
@@ -56,7 +56,7 @@ export function PeoplePanel({
   const [circleId, setCircleId] = useState<string>()
   const circle = circles.find(({ id }) => id === circleId)
   const hintId = useId()
-  const together = groupSuggestion(personIds, meetups, groups, meetupId)
+  const together = groupSuggestion(personIds, meetups, groups, people, meetupId)
   const suggestGroup = together > 0
   const save = useSave()
   const askGroupName = useGroupPrompt((group) => onChange({ groupId: group.id }))
@@ -65,6 +65,10 @@ export function PeoplePanel({
   const { removeLabel, remove } = usePersonChipRemoval(meetups, groups, circles)
   const shownPeople = chipPeople(people, personIds, circle)
   const anyUnpicked = shownPeople.some((person) => !personIds.includes(person.id))
+
+  const groupChoices = groups
+    .map((group) => ({ group, members: storedMembers(group, people) }))
+    .filter(({ members }) => members.length > 0)
 
   async function addPeople(names: string[]) {
     const added = await save(
@@ -101,10 +105,10 @@ export function PeoplePanel({
       heading={LOG_COPY.panelHeadings.people}
       action={<MainAction label={LOG_COPY.next} disabled={personIds.length === 0} onClick={onNext} />}
     >
-      {groups.length > 0 && (
+      {groupChoices.length > 0 && (
         <LabelledChipGroup label={LOG_COPY.groups}>
-          {groups.map((group) => {
-            const groupPicked = group.id === groupId && sameMembers(personIds, group)
+          {groupChoices.map(({ group, members }) => {
+            const groupPicked = group.id === groupId && samePeople(personIds, members)
 
             return (
               <Chip
@@ -113,9 +117,7 @@ export function PeoplePanel({
                 pressed={groupPicked}
                 disabled={editing}
                 onClick={() =>
-                  onChange(
-                    groupPicked ? { personIds: [], groupId: undefined } : { personIds: group.memberIds, groupId: group.id },
-                  )
+                  onChange(groupPicked ? { personIds: [], groupId: undefined } : { personIds: members, groupId: group.id })
                 }
               />
             )

@@ -1,12 +1,18 @@
-import { sameMembers, samePeople } from './sentence'
-import type { Group, Meetup } from './types'
+import { samePeople, storedMembers } from './sentence'
+import type { Group, Meetup, Person } from './types'
 
 export const GROUP_MINIMUM = 2
 
 const REPEAT_MINIMUM = 2
 
-export function groupSuggestion(personIds: string[], meetups: Meetup[], groups: Group[], meetupId?: string): number {
-  if (personIds.length < GROUP_MINIMUM || groups.some((group) => sameMembers(personIds, group))) {
+export function groupSuggestion(
+  personIds: string[],
+  meetups: Meetup[],
+  groups: Group[],
+  people: Person[],
+  meetupId?: string,
+): number {
+  if (personIds.length < GROUP_MINIMUM || groups.some((group) => samePeople(personIds, storedMembers(group, people)))) {
     return 0
   }
 
