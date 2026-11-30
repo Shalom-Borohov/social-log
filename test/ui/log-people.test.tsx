@@ -1,9 +1,10 @@
 import { screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { countBadRecords, exportBackup } from '../../src/data/backup'
 import { db } from '../../src/data/db'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
-import { findButton, pressed, slot, tap, typeInto } from '../helpers/log'
+import { fillRequiredSlots, findButton, pressed, slot, tap, typeInto } from '../helpers/log'
 import { aGroup, aMeetup, aPerson } from '../helpers/meetups'
 import { alertShown, clickAlertButton, clickToastButton, toasts, typeInAlert } from '../helpers/overlays'
 import { renderAt } from '../helpers/renderAt'
@@ -58,6 +59,57 @@ describe('מי', () => {
     expect(await pressed('מאיה')).toBe('false')
     expect(await pressed('נועם')).toBe('false')
     expect(await findButton('המשך')).toBeDisabled()
+  })
+
+  describe('a group that names someone not stored', () => {
+    const imported = aGroup({ id: 'imported', name: 'מהקובץ', memberIds: ['tamar', 'maya', 'ghost'] })
+
+    beforeEach(() => db.groups.put(imported))
+
+    it('picks only the stored members and words the sentence with the group name', async () => {
+      renderAt('/log')
+
+      await tap('מהקובץ')
+
+      expect(await pressed('מהקובץ')).toBe('true')
+      expect(await pressed('תמר')).toBe('true')
+      expect(await pressed('מאיה')).toBe('true')
+      expect(await pressed('נועם')).toBe('false')
+      expect(await slot('מי')).toHaveAccessibleName('מי: מהקובץ')
+    })
+
+    it('clears them on a second tap', async () => {
+      renderAt('/log')
+
+      await tap('מהקובץ')
+      await tap('מהקובץ')
+
+      expect(await pressed('תמר')).toBe('false')
+      expect(await pressed('מאיה')).toBe('false')
+      expect(await findButton('המשך')).toBeDisabled()
+    })
+
+    it('saves a meetup whose next export would import', async () => {
+      renderAt('/log')
+
+      await fillRequiredSlots({ people: ['מהקובץ'], place: 'בטיילת', duration: 'שעה', rating: 'טוב' })
+      await tap('שמירה')
+
+      await waitFor(async () => expect(await db.meetups.count()).toBe(1))
+      const [saved] = await db.meetups.toArray()
+
+      expect(saved.personIds).toEqual(['tamar', 'maya'])
+      expect(countBadRecords(JSON.stringify(await exportBackup(Date.now())))).toBe(0)
+    })
+  })
+
+  it('leaves out a group with nobody stored', async () => {
+    await db.groups.bulkPut([army, aGroup({ id: 'gone', name: 'כולם נמחקו', memberIds: ['ghost', 'shadow'] })])
+    renderAt('/log')
+
+    await findButton('החבר׳ה מהצבא')
+
+    expect(screen.queryByRole('button', { name: 'כולם נמחקו' })).toBeNull()
   })
 
   it('picks the whole group again when tapped after someone from it was dropped', async () => {

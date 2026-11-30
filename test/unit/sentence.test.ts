@@ -28,6 +28,12 @@ describe('peopleLabel', () => {
     expect(peopleLabel(['omer', 'noam'], people, [army], 'army')).toBe('החבר׳ה מהצבא')
     expect(peopleLabel(['omer'], people, [army], 'army')).toBe('עומר')
   })
+
+  it('uses the group name when every stored member came, even if the group names someone not stored', () => {
+    const army = aGroup({ id: 'army', name: 'החבר׳ה מהצבא', memberIds: ['noam', 'omer', 'ghost'] })
+
+    expect(peopleLabel(['omer', 'noam'], people, [army], 'army')).toBe('החבר׳ה מהצבא')
+  })
 })
 
 describe('dateWord', () => {

@@ -2,6 +2,14 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.11.1',
+    features: [],
+    fixes: [
+      'VoiceOver מקריא כותרת להתראה על רשומות פגומות בגיבוי',
+      'קבוצה עם חבר שכבר לא קיים לא מכניסה אותו למפגש, כך שהגיבוי הבא נשאר תקין',
+    ],
+  },
+  {
     version: '1.11.0',
     features: ['אפשר לרשום כמה מקומות במפגש אחד, למשל אם עברתם ממקום למקום'],
     fixes: [],
