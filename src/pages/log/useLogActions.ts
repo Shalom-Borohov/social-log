@@ -1,4 +1,4 @@
-import { useIonAlert, useIonRouter } from '@ionic/react'
+import { useIonAlert, useIonRouter, useIonViewDidLeave } from '@ionic/react'
 import { useRef, useState } from 'react'
 import { COMMON_COPY } from '../../copy/common'
 import { addMeetup, deleteMeetup, forgetUnusedPeople, updateMeetup } from '../../data/repo'
@@ -34,8 +34,15 @@ export function useLogActions(meetupId: string | undefined) {
     newPersonIds.current.push(personId)
   }
 
+  useIonViewDidLeave(() => {
+    const leftBehind = newPersonIds.current.splice(0)
+
+    if (leftBehind.length > 0) {
+      void forgetUnusedPeople(leftBehind)
+    }
+  })
+
   function close() {
-    void forgetUnusedPeople(newPersonIds.current)
     closeKeyboard()
 
     if (router.canGoBack()) {

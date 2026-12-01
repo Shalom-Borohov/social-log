@@ -8,6 +8,7 @@ import { buttonByLabel, ionElement, visibleAll } from '../helpers/ionic'
 import { fillRequiredSlots, pressed, slot, tap, typeInto } from '../helpers/log'
 import { aMeetup, aPerson } from '../helpers/meetups'
 import { currentPath, renderAt } from '../helpers/renderAt'
+import { cancelSwipeBack, swipeBack } from '../helpers/swipeBack'
 import { leaveAndComeBackAt } from '../helpers/visibility'
 
 const tamar = aPerson({ id: 'tamar', name: 'תמר' })
@@ -20,6 +21,14 @@ async function pressNewMeetup() {
   fireEvent.click(await ionElement('.new-meetup-button'))
   await waitFor(() => expect(currentPath()).toBe('/log'))
 }
+
+async function addNewName(name: string) {
+  await typeInto('שם חדש', name)
+  await tap('הוספה')
+  await waitFor(async () => expect(await pressed(name)).toBe('true'))
+}
+
+const storedNames = async () => (await db.people.toArray()).map((person) => person.name)
 
 async function expectEmptyFormOnToday() {
   expect(await slot('מתי')).toHaveAccessibleName('מתי: היום')
@@ -162,5 +171,74 @@ describe('a new meetup from the calendar', () => {
     await pressNewMeetup()
 
     expect(await slot('מתי')).toHaveAccessibleName('מתי: היום')
+  })
+})
+
+describe('leaving the sentence', () => {
+  beforeEach(async () => {
+    await resetDb()
+    await store({ people: [tamar] })
+  })
+  freezeDate(new Date(2026, 10, 8, 10).getTime())
+
+  it('forgets a new name when the sentence is left by swiping back', async () => {
+    renderAt(CALENDAR)
+
+    await pressNewMeetup()
+    await addNewName('איתי')
+    await swipeBack()
+
+    await waitFor(() => expect(currentPath()).toBe(CALENDAR))
+    await waitFor(async () => expect(await storedNames()).not.toContain('איתי'))
+  })
+
+  it('keeps a new name when a swipe back is started and then cancelled', async () => {
+    renderAt(CALENDAR)
+
+    await pressNewMeetup()
+    await addNewName('איתי')
+    await cancelSwipeBack()
+
+    expect(currentPath()).toBe('/log')
+    expect(await storedNames()).toContain('איתי')
+
+    await fillRequiredSlots({ people: [], place: 'בטיילת', duration: 'שעה וחצי', rating: 'מעולה' })
+    await tap('שמירה')
+
+    await waitFor(() => expect(currentPath()).toBe(CALENDAR))
+    expect(await storedNames()).toContain('איתי')
+  })
+
+  it('keeps a new name that was saved in the meetup and forgets one that was unpicked', async () => {
+    renderAt(CALENDAR)
+
+    await pressNewMeetup()
+    await addNewName('איתי')
+    await addNewName('דנה')
+    await tap('דנה')
+    await fillRequiredSlots({ people: [], place: 'בטיילת', duration: 'שעה וחצי', rating: 'מעולה' })
+    await tap('שמירה')
+
+    await waitFor(async () => expect(await storedNames()).not.toContain('דנה'))
+    expect(await storedNames()).toContain('איתי')
+  })
+
+  it('keeps a saved new name when a later sentence is closed, even after its meetup is gone', async () => {
+    renderAt(CALENDAR)
+
+    await pressNewMeetup()
+    await addNewName('איתי')
+    await addNewName('רון')
+    await tap('רון')
+    await fillRequiredSlots({ people: [], place: 'בטיילת', duration: 'שעה וחצי', rating: 'מעולה' })
+    await tap('שמירה')
+    await waitFor(async () => expect(await storedNames()).not.toContain('רון'))
+    await db.meetups.clear()
+    await pressNewMeetup()
+    await addNewName('דנה')
+    await tap('סגירה')
+
+    await waitFor(async () => expect(await storedNames()).not.toContain('דנה'))
+    expect(await storedNames()).toContain('איתי')
   })
 })
