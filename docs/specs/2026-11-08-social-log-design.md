@@ -122,6 +122,8 @@ Personal iPhone PWA for logging meetups with friends: who, when, where, how long
     - **Sheet handle:** VoiceOver reads the מה חדש sheet's drag handle as "שינוי גודל החלון" instead of Ionic's English label.
     - **Report notes:** in the דיווח sheet, the note that a report is too long sits above פתיחה ב-GitHub, where it is read before the tap. The note that GitHub may not have opened sits below the button, so it appears where the eye is after the tap and doesn't push the button down. Each is read out as a status.
     - Why: #57's unslop audit. The update bar was the only square band in the app (rule DEC-2 and the rounded-corners rule), and the + rose off the tab bar and covered עדכון while the bar showed. The panel's radii were picked by eye (rule KR-1). The ring and the handle were owner choices.
+56. **Swiping back forgets an unused new name too (added 2026-11-30, clarifies 19; #36):** the cleanup in 19 runs once the log page has actually been left, so ✕, שמירה, מחיקה and the iOS edge swipe all forget a new name that ended up in no meetup and no group. A swipe that is started and then cancelled keeps it, and so does a reload or the app closing mid-sentence, since the page is never left.
+    - Why: #36. The edge swipe skipped ✕'s code and left the name in חברים.
 
 ## Assumptions (accepted by the user)
 

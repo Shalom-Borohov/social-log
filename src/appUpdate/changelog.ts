@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.11.3',
+    features: [],
+    fixes: ['שם חדש שנוסף ולא נשמר נשכח גם כשיוצאים מהרישום בהחלקה אחורה'],
+  },
+  {
     version: '1.11.2',
     features: [],
     fixes: [
