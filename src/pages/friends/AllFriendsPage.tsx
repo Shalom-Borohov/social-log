@@ -18,6 +18,7 @@ import { peopleBySince } from '../../domain/orbit'
 import { useToday } from '../../hooks/useToday'
 import { personPath, tabPath } from '../../navigation/paths'
 import { FRIENDS_COPY } from './copy'
+import { NobodyInTab } from './NobodyInTab'
 import { agoLabel } from './sinceLabel'
 import { useTabPeople } from './useTabPeople'
 
@@ -37,7 +38,8 @@ export function AllFriendsPage({ tab }: { tab: PeopleTab }) {
         </IonToolbar>
       </IonHeader>
       <IonContent>
-        {people && meetups && (
+        {people && people.length === 0 && <NobodyInTab tab={tab} />}
+        {people && people.length > 0 && meetups && (
           <IonList inset>
             {peopleBySince(people, meetups, today).map(({ person, daysSince }) => (
               <IonItem key={person.id} button routerLink={personPath(tab, person.id)}>

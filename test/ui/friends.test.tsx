@@ -144,5 +144,13 @@ describe('the friends orbit', () => {
 
     expect(await screen.findByText('כאן יופיעו החברים אחרי המפגש הראשון')).toBeInTheDocument()
     expect(screen.queryByText('אני')).not.toBeInTheDocument()
+    expect(await screen.findByText('כולם')).toBeInTheDocument()
+  })
+
+  it('leaves out כולם while nobody is in the tab', async () => {
+    renderAt(FRIENDS)
+
+    expect(await screen.findByText('כאן יופיעו החברים אחרי המפגש הראשון')).toBeInTheDocument()
+    expect(screen.queryByText('כולם')).not.toBeInTheDocument()
   })
 })

@@ -9,14 +9,15 @@ import {
   useIonRouter,
 } from '@ionic/react'
 import { useMeetups } from '../../data/hooks'
-import { FAMILY_CIRCLE_ID, type PeopleTab } from '../../domain/circles'
+import type { PeopleTab } from '../../domain/circles'
 import { orbitPeople, peopleBySince } from '../../domain/orbit'
 import { personSummary } from '../../domain/person'
 import { mostOverdue } from '../../domain/rhythm'
 import type { Meetup, Person } from '../../domain/types'
 import { useToday } from '../../hooks/useToday'
-import { allPeoplePath, circleSettingsPath, personPath } from '../../navigation/paths'
+import { allPeoplePath, personPath } from '../../navigation/paths'
 import { FRIENDS_COPY } from './copy'
+import { NobodyInTab } from './NobodyInTab'
 import { NudgeCard } from './NudgeCard'
 import { OrbitField } from './OrbitField'
 import { useTabPeople } from './useTabPeople'
@@ -31,18 +32,9 @@ interface FriendsOrbitProps {
   onOpenAll: () => void
 }
 
-function NoFamilyYet() {
-  return (
-    <div className="friends-empty">
-      <p>{FRIENDS_COPY.noFamilyYet}</p>
-      <IonButton className="ion-activatable-instant" routerLink={circleSettingsPath(FAMILY_CIRCLE_ID)}>{FRIENDS_COPY.pickFamily}</IonButton>
-    </div>
-  )
-}
-
 function FriendsOrbit({ tab, people, meetups, today, onOpen, onOpenAll }: FriendsOrbitProps) {
-  if (tab === 'family' && people.length === 0) {
-    return <NoFamilyYet />
+  if (people.length === 0) {
+    return <NobodyInTab tab={tab} />
   }
 
   if (peopleBySince(people, meetups, today).every(({ daysSince }) => daysSince === null)) {
@@ -72,15 +64,18 @@ export function FriendsPage({ tab }: { tab: PeopleTab }) {
   const people = useTabPeople(tab)
   const meetups = useMeetups()
   const router = useIonRouter()
+  const nobodyInTab = people !== undefined && people.length === 0
 
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar>
           <IonTitle>{FRIENDS_COPY.orbitTitle}</IonTitle>
-          <IonButtons slot="end">
-            <IonButton routerLink={allPeoplePath(tab)}>{FRIENDS_COPY.everyone}</IonButton>
-          </IonButtons>
+          {!nobodyInTab && (
+            <IonButtons slot="end">
+              <IonButton routerLink={allPeoplePath(tab)}>{FRIENDS_COPY.everyone}</IonButton>
+            </IonButtons>
+          )}
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>

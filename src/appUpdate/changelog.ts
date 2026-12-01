@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.11.6',
+    features: [],
+    fixes: ['כפתור כולם מוצג רק כשיש אנשים, ובמקום דף ריק מופיע הסבר'],
+  },
+  {
     version: '1.11.5',
     features: [],
     fixes: ['במסלול החברים העיגולים לא עולים זה על זה גם כשיש הרבה אנשים, והתוויות של הטבעות תמיד גלויות'],
