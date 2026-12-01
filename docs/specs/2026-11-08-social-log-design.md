@@ -130,6 +130,20 @@ Personal iPhone PWA for logging meetups with friends: who, when, where, how long
     - **The activity field:** on מה עשינו, פעילות אחרת sits above עריכה and the activities, as the איפה field sits above its chips, so each typed activity adds its save button below the chips, not above the field. מי keeps the names above שם חדש, so friends stay on screen under the קבוצות and מעגל rows.
     - **עריכה stays:** on מי, איפה and מה עשינו, עריכה shows whenever the step shows its chip list: the names on מי, the places on איפה, the activities on מה עשינו. It is dimmed and can't be tapped while nothing can be removed, the counterpart of סיום in 22.
     - Why: issue #60. The panel hugged its content at the bottom, so what a tap added pushed the tapped chip up (89px after אחר on a 6.1" iPhone). The owner chose the fill layout from screenshots, over a panel that hugs its content under the sentence and over keeping the bottom anchor with reserved room. The owner first put the name field above the names on מי, then kept the names first once a review showed that a group row and a circle row would push the friends below the screen's edge.
+61. **Today and month names on the calendar (added 2026-12-01, clarifies 6, 7 and 14; #66):**
+    - **Today:** a thin ring around today's number, with the digits bold. The ring is the number's colour, so it shows on an empty day and on every rating: on an empty day the number and ring are ink rather than muted, and a rated today keeps its rating's text colour. The selected day keeps its tile ring.
+    - **Spoken:** today's label adds היום after the date: "יום שלישי 1.12, היום, אין מפגשים".
+    - **Months:** every 1st and the first day shown carry the short month name (ינו׳ … דצמ׳) in the top-right corner, across from the count. The name isn't spoken, since the date already says the month.
+    - **Today is the 1st:** the ring wins, and that cell shows no month name that day.
+    - **Making room:** a cell is 52px tall and about 44px wide on a 375px phone (46px on a 390px phone), so three cases sit a little differently from their row.
+      - A logged today's dots sit under the ring, about 3.5px below the dots of other days in the row; its number stays level.
+      - A day with a month name moves its number and dots 2px down, so the ק of אוק׳ and the ץ of מרץ clear the number.
+      - Today with 2+ meetups moves its ring, number and dots 4px down, so the ring clears the count.
+    - Why: issue #66. The grid ran 1…30 then 1…5 with no month and no today, so finding today and a month's end took a moment.
+      - The owner chose a ring over a filled disc and over the word היום.
+      - They put the name in the corner so the number stays centred, and also on the first day shown so no day on a page is left without a month.
+      - A cell has no room for the name, the ring and the dots together. The owner kept today's number level and dropped the name for that one day, over pushing the number down or making every row taller.
+      - The two small nudges came from measuring the cells on a 375px phone. The owner kept 52px rows and the count over taller rows, over a smaller ring, and over leaving the count out.
 
 ## Assumptions (accepted by the user)
 

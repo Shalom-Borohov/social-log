@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.12.0',
+    features: ['היום מסומן בלוח השנה, ושמות החודשים כתובים בו'],
+    fixes: [],
+  },
+  {
     version: '1.11.4',
     features: [],
     fixes: [

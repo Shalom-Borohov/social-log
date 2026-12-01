@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { dayCells, rangeStats } from '../../src/domain/calendar'
+import { carriesMonthName, dayCells, rangeStats } from '../../src/domain/calendar'
 import { aMeetup } from '../helpers/meetups'
+
+describe('carriesMonthName', () => {
+  it('names the month on the first day shown and on every 1st', () => {
+    expect(carriesMonthName('2026-10-04', '2026-10-04')).toBe(true)
+    expect(carriesMonthName('2026-11-01', '2026-10-04')).toBe(true)
+  })
+
+  it('leaves every other day unnamed', () => {
+    expect(carriesMonthName('2026-10-05', '2026-10-04')).toBe(false)
+    expect(carriesMonthName('2026-11-02', '2026-10-04')).toBe(false)
+  })
+})
 
 describe('dayCells', () => {
   it('gives a day with no meetups no rating', () => {

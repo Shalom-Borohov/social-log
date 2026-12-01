@@ -38,7 +38,7 @@ describe('the calendar', () => {
     })
     await openCalendar()
 
-    expect(await dayButton('יום חמישי 5.11')).toHaveAccessibleName('יום חמישי 5.11, מעולה, 2 מפגשים')
+    expect(await dayButton('יום חמישי 5.11')).toHaveAccessibleName('יום חמישי 5.11, היום, מעולה, 2 מפגשים')
     expect(await dayButton('יום שלישי 3.11')).toHaveAccessibleName('יום שלישי 3.11, לא משהו')
     expect(await dayButton('יום שני 2.11')).toHaveAccessibleName('יום שני 2.11, אין מפגשים')
   })
