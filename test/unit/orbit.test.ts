@@ -39,15 +39,6 @@ describe('orbitPeople', () => {
     expect(shown).not.toContain('p0')
     expect(shown).not.toContain('p1')
   })
-
-  it('spreads people in the same ring evenly around it', () => {
-    const people = [aPerson({ id: 'a' }), aPerson({ id: 'b' })]
-    const meetups = [aMeetup({ date: '2026-11-07', personIds: ['a', 'b'] })]
-
-    const [first, second] = orbitPeople(people, meetups, TODAY)
-
-    expect(Math.abs(second.angle - first.angle)).toBeCloseTo(Math.PI)
-  })
 })
 
 describe('peopleBySince', () => {

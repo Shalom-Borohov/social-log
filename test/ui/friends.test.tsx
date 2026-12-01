@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
 import { store, TODAY_AT_TEN } from '../helpers/friends'
@@ -29,6 +29,7 @@ const storeEveryone = () =>
 
 describe('the friends orbit', () => {
   beforeEach(resetDb)
+  afterEach(() => vi.unstubAllGlobals())
   freezeDate(TODAY_AT_TEN)
 
   it('explains what the distance from the centre means', async () => {
@@ -69,6 +70,54 @@ describe('the friends orbit', () => {
     fireEvent.click(await screen.findByText('כולם'))
 
     await waitFor(() => expect(currentPath()).toBe('/tabs/friends/all'))
+  })
+
+  it('shows the first word over the rest of the name, so namesakes look different', async () => {
+    const namesakes = [
+      aPerson({ id: 'avigail-cohen', name: 'אביגיל כהן' }),
+      aPerson({ id: 'avigail-levi', name: 'אביגיל לוי' }),
+      noam,
+      aPerson({ id: 'batsheva', name: 'בת שבע כהן' }),
+      aPerson({ id: 'restored', name: 'רותם  גל' }),
+    ]
+
+    await store({ people: namesakes, meetups: [aMeetup({ date: '2026-11-05', personIds: namesakes.map(({ id }) => id) })] })
+    renderAt(FRIENDS)
+
+    const linesOf = async (name: string) =>
+      Array.from((await screen.findByRole('button', { name })).querySelectorAll('.orbit-name'), (line) => line.textContent)
+
+    expect(await linesOf('אביגיל כהן, לפני 3 ימים')).toEqual(['אביגיל', 'כהן'])
+    expect(await linesOf('אביגיל לוי, לפני 3 ימים')).toEqual(['אביגיל', 'לוי'])
+    expect(await linesOf('נועם, לפני 3 ימים')).toEqual(['נועם'])
+    expect(await linesOf('בת שבע כהן, לפני 3 ימים')).toEqual(['בת', 'שבע כהן'])
+    expect(await linesOf('רותם גל, לפני 3 ימים')).toEqual(['רותם', 'גל'])
+  })
+
+  it('on the narrowest iPhone, folds a crowd seen this week into one circle that opens the list of everyone', async () => {
+    vi.stubGlobal('innerWidth', 375)
+    const crowd = Array.from({ length: 15 }, (_, slot) => aPerson({ id: `friend-${slot}`, name: `חבר ${slot}` }))
+    await store({ people: crowd, meetups: [aMeetup({ date: '2026-11-07', personIds: crowd.map(({ id }) => id) })] })
+    renderAt(FRIENDS)
+
+    const more = await screen.findByRole('button', { name: 'עוד 5 שראית השבוע, ברשימת כולם' })
+
+    expect(more).toHaveTextContent('עוד 5')
+    fireEvent.click(more)
+
+    await waitFor(() => expect(currentPath()).toBe('/tabs/friends/all'))
+  })
+
+  it('lays the orbit out again when the window narrows', async () => {
+    const crowd = Array.from({ length: 15 }, (_, slot) => aPerson({ id: `friend-${slot}`, name: `חבר ${slot}` }))
+    await store({ people: crowd, meetups: [aMeetup({ date: '2026-11-07', personIds: crowd.map(({ id }) => id) })] })
+    renderAt(FRIENDS)
+
+    expect(await screen.findByRole('button', { name: /^חבר 14,/ })).toBeInTheDocument()
+    vi.stubGlobal('innerWidth', 375)
+    fireEvent(window, new Event('resize'))
+
+    expect(await screen.findByRole('button', { name: 'עוד 5 שראית השבוע, ברשימת כולם' })).toBeInTheDocument()
   })
 
   it('nudges about the friend most overdue against your usual gap, with the last meetup', async () => {
@@ -117,5 +166,13 @@ describe('the friends orbit', () => {
 
     expect(await screen.findByText('כאן יופיעו החברים אחרי המפגש הראשון')).toBeInTheDocument()
     expect(screen.queryByText('אני')).not.toBeInTheDocument()
+    expect(await screen.findByText('כולם')).toBeInTheDocument()
+  })
+
+  it('leaves out כולם while nobody is in the tab', async () => {
+    renderAt(FRIENDS)
+
+    expect(await screen.findByText('כאן יופיעו החברים אחרי המפגש הראשון')).toBeInTheDocument()
+    expect(screen.queryByText('כולם')).not.toBeInTheDocument()
   })
 })

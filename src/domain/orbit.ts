@@ -5,10 +5,6 @@ export const ORBIT_LIMIT = 15
 
 const RING_LIMITS = [7, 30] as const
 
-const RING_OFFSETS = [Math.PI / 4, Math.PI / 2, Math.PI / 3] as const
-
-const FULL_TURN = 2 * Math.PI
-
 export type Ring = 0 | 1 | 2
 
 export interface PersonSince {
@@ -20,7 +16,6 @@ export interface OrbitPerson {
   person: Person
   daysSince: number
   ring: Ring
-  angle: number
 }
 
 function lastMetByPerson(meetups: Meetup[]): Map<string, string> {
@@ -60,15 +55,8 @@ function ringFor(daysSince: number): Ring {
 }
 
 export function orbitPeople(people: Person[], meetups: Meetup[], today: string): OrbitPerson[] {
-  const shown = peopleBySince(people, meetups, today)
+  return peopleBySince(people, meetups, today)
     .filter((entry): entry is { person: Person; daysSince: number } => entry.daysSince !== null && !entry.person.hidden)
     .slice(0, ORBIT_LIMIT)
     .map((entry) => ({ ...entry, ring: ringFor(entry.daysSince) }))
-
-  return shown.map((entry) => {
-    const ringmates = shown.filter((other) => other.ring === entry.ring)
-    const position = ringmates.indexOf(entry)
-
-    return { ...entry, angle: RING_OFFSETS[entry.ring] + (position * FULL_TURN) / ringmates.length }
-  })
 }

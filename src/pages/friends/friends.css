@@ -11,10 +11,7 @@
 }
 
 .orbit-field {
-  --person-size: 56px;
   position: relative;
-  width: calc(100% - var(--person-size));
-  max-width: 420px;
   aspect-ratio: 1;
   margin: 44px auto 40px;
 }
@@ -39,7 +36,6 @@
 .orbit-ring-label {
   padding: 0 4px;
   background: var(--app-ground);
-  font-size: 0.9375rem;
   color: var(--app-muted);
   white-space: nowrap;
 }
@@ -50,8 +46,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 68px;
-  height: 68px;
   border-radius: 50%;
   background: var(--app-ink);
   color: var(--app-on-ink);
@@ -60,17 +54,14 @@
 }
 
 .orbit-person {
-  width: var(--person-size);
-  height: var(--person-size);
   box-sizing: border-box;
-  padding: 0 4px;
+  padding: 0 0.2em;
   overflow: hidden;
   border: 1.5px solid var(--app-outline);
   border-radius: 50%;
   background: var(--app-surface);
   color: var(--app-ink);
   font-family: inherit;
-  font-size: 1rem;
   font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -79,6 +70,33 @@
 .orbit-person-overdue {
   border: 3.5px solid var(--app-ink);
   font-weight: 800;
+}
+
+.orbit-name {
+  display: block;
+  overflow: hidden;
+  font-size: 0.8125em;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+}
+
+.orbit-name-rest {
+  font-weight: 500;
+}
+
+.orbit-person-overdue .orbit-name:not(.orbit-name-rest) {
+  font-weight: 700;
+}
+
+.orbit-more {
+  background: var(--app-ground);
+  color: var(--app-muted);
+  font-weight: 600;
+}
+
+.orbit-person:focus-visible {
+  outline: 3px solid var(--app-ink);
+  outline-offset: 2px;
 }
 
 .nudge-card {

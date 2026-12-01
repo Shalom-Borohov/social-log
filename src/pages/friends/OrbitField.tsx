@@ -1,68 +1,104 @@
-import type { CSSProperties } from 'react'
+import { useSyncExternalStore, type CSSProperties } from 'react'
 import type { OrbitPerson, Ring } from '../../domain/orbit'
+import { MAX_PERSON_SIZE, ME_DIAMETER, orbitLayout, type Position } from '../../domain/orbitLayout'
 import { FRIENDS_COPY } from './copy'
 import { agoLabel } from './sinceLabel'
 
 const RINGS: Ring[] = [0, 1, 2]
 
-const RING_DIAMETERS: Record<Ring, number> = { 0: 150, 1: 270, 2: 390 }
+const FIELD_MARGIN = 56
 
-const OUTER_DIAMETER = RING_DIAMETERS[2]
+const MAX_FIELD = 420
 
-const FULL_SHARE = 100
+const BASE_FONT_PX = 16
 
-const CENTRE_SHARE = FULL_SHARE / 2
+const LABEL_FONT_PX = 15
 
-const RING_LABEL_ANGLES: Record<Ring, number> = { 0: Math.PI / 2, 1: -Math.PI / 2, 2: -Math.PI / 5 }
+const NAME_LINE_BREAK = /\s+/
 
-const diameterShare = (ring: Ring) => (RING_DIAMETERS[ring] / OUTER_DIAMETER) * FULL_SHARE
+function nameLines(name: string): string[] {
+  const [firstWord, ...restOfName] = name.trim().split(NAME_LINE_BREAK)
 
-function pointOnRing(ring: Ring, angle: number): CSSProperties {
-  const radius = diameterShare(ring) / 2
-
-  return {
-    left: `${CENTRE_SHARE + radius * Math.cos(angle)}%`,
-    top: `${CENTRE_SHARE - radius * Math.sin(angle)}%`,
-  }
+  return restOfName.length === 0 ? [firstWord] : [firstWord, restOfName.join(' ')]
 }
+
+function subscribeToResize(onResize: () => void) {
+  window.addEventListener('resize', onResize)
+
+  return () => window.removeEventListener('resize', onResize)
+}
+
+const windowWidth = () => window.innerWidth
+
+const textScale = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / BASE_FONT_PX
+
+const positionStyle = ({ left, top }: Position): CSSProperties => ({ left: `${left}%`, top: `${top}%` })
 
 interface OrbitFieldProps {
   orbit: OrbitPerson[]
   overdueId: string | undefined
   onOpen: (personId: string) => void
+  onOpenAll: () => void
 }
 
-export function OrbitField({ orbit, overdueId, onOpen }: OrbitFieldProps) {
+export function OrbitField({ orbit, overdueId, onOpen, onOpenAll }: OrbitFieldProps) {
+  const width = useSyncExternalStore(subscribeToResize, windowWidth)
+  const layout = orbitLayout(orbit, overdueId, Math.min(width - FIELD_MARGIN, MAX_FIELD), textScale())
+  const { personSize, ringShares, labels, spots } = layout
+
+  const spotSize: CSSProperties = {
+    width: `${personSize}px`,
+    height: `${personSize}px`,
+    fontSize: `calc(1rem * ${personSize / MAX_PERSON_SIZE})`,
+  }
+
   return (
-    <div className="orbit-field">
+    <div className="orbit-field" style={{ width: `${layout.fieldSize}px` }}>
       {RINGS.map((ring) => (
-        <div key={ring} className="orbit-ring" style={{ width: `${diameterShare(ring)}%` }} aria-hidden="true" />
+        <div key={ring} className="orbit-ring" style={{ width: `${ringShares[ring]}%` }} aria-hidden="true" />
       ))}
       {RINGS.map((ring) => (
         <span
           key={ring}
           className="orbit-ring-label"
-          style={pointOnRing(ring, RING_LABEL_ANGLES[ring])}
+          style={{ ...positionStyle(labels[ring]), fontSize: `${LABEL_FONT_PX * layout.labelScale}px` }}
           aria-hidden="true"
         >
           {FRIENDS_COPY.ringLabels[ring]}
         </span>
       ))}
-      <div className="orbit-me" aria-hidden="true">
+      <div className="orbit-me" style={{ width: `${ME_DIAMETER}px`, height: `${ME_DIAMETER}px` }} aria-hidden="true">
         {FRIENDS_COPY.me}
       </div>
-      {orbit.map(({ person, daysSince, ring, angle }) => (
-        <button
-          key={person.id}
-          type="button"
-          className={person.id === overdueId ? 'orbit-person orbit-person-overdue' : 'orbit-person'}
-          style={pointOnRing(ring, angle)}
-          aria-label={FRIENDS_COPY.personWithSince(person.name, agoLabel(daysSince))}
-          onClick={() => onOpen(person.id)}
-        >
-          {person.name}
-        </button>
-      ))}
+      {spots.map((spot) =>
+        spot.kind === 'person' ? (
+          <button
+            key={spot.entry.person.id}
+            type="button"
+            className={spot.entry.person.id === overdueId ? 'orbit-person orbit-person-overdue' : 'orbit-person'}
+            style={{ ...positionStyle(spot), ...spotSize }}
+            aria-label={FRIENDS_COPY.personWithSince(spot.entry.person.name, agoLabel(spot.entry.daysSince))}
+            onClick={() => onOpen(spot.entry.person.id)}
+          >
+            {nameLines(spot.entry.person.name).map((line, lineIndex) => (
+              <span key={lineIndex} className={lineIndex === 0 ? 'orbit-name' : 'orbit-name orbit-name-rest'}>
+                {line}
+              </span>
+            ))}
+          </button>
+        ) : (
+          <button
+            key={`more-${spot.ring}`}
+            type="button"
+            className="orbit-person orbit-more"
+            style={{ ...positionStyle(spot), ...spotSize }}
+            aria-label={FRIENDS_COPY.moreLabel[spot.ring](spot.count)}
+            onClick={onOpenAll}
+          >
+            <span className="orbit-name">{FRIENDS_COPY.more(spot.count)}</span>
+          </button>
+        ),
+      )}
     </div>
   )
 }

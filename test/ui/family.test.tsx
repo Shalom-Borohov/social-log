@@ -125,5 +125,22 @@ describe('the משפחה tab', () => {
     renderAt(FAMILY)
 
     expect(await screen.findByText('כאן יופיעו בני המשפחה אחרי המפגש הראשון')).toBeInTheDocument()
+    expect(await screen.findByText('כולם')).toBeInTheDocument()
+  })
+
+  it('leaves out כולם while nobody is family', async () => {
+    await storeFamily([])
+    renderAt(FAMILY)
+
+    expect(await screen.findByText('עוד לא סימנת מי מהמשפחה')).toBeInTheDocument()
+    expect(screen.queryByText('כולם')).not.toBeInTheDocument()
+  })
+
+  it('shows משפחה’s empty text on כולם while nobody is family', async () => {
+    await storeFamily([])
+    renderAt('/tabs/family/all')
+
+    expect(await screen.findByText('עוד לא סימנת מי מהמשפחה')).toBeInTheDocument()
+    expect(screen.getByText('בחירת בני משפחה')).toBeInTheDocument()
   })
 })
