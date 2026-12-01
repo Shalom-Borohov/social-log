@@ -81,11 +81,13 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
         <IonNote className="list-footer">{SETTINGS_COPY.feedbackFooter}</IonNote>
         <IonNote className="list-footer" role="status">
           {isCut && <div>{SETTINGS_COPY.feedbackTooLong}</div>}
-          {opened && <div>{SETTINGS_COPY.feedbackOpened}</div>}
         </IonNote>
         <IonButton expand="block" className="ion-margin" disabled={text.trim() === ''} onClick={send}>
           {SETTINGS_COPY.openInGitHub}
         </IonButton>
+        <IonNote className="list-footer" role="status">
+          {opened && <div>{SETTINGS_COPY.feedbackOpened}</div>}
+        </IonNote>
       </IonContent>
     </>
   )

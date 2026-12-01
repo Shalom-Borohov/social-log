@@ -23,16 +23,33 @@ async function typeReport(report: string) {
   ionInput(await ionField('תיאור'), report)
 }
 
-const tapOpenInGitHub = async () => fireEvent.click(await screen.findByText('פתיחה ב-GitHub'))
+const openInGitHubButton = () => screen.findByText('פתיחה ב-GitHub')
 
-async function sheetStatus() {
+const tapOpenInGitHub = async () => fireEvent.click(await openInGitHubButton())
+
+const SIDE_OF_BUTTON = {
+  above: Node.DOCUMENT_POSITION_PRECEDING,
+  below: Node.DOCUMENT_POSITION_FOLLOWING,
+} as const
+
+async function statusRegion(side: keyof typeof SIDE_OF_BUTTON) {
   const sheet = (await descriptionField()).closest('ion-modal')
 
   if (!sheet) {
     throw new Error('no report sheet')
   }
 
-  return within(sheet).getByRole('status')
+  const button = screen.getByText('פתיחה ב-GitHub')
+
+  const region = within(sheet)
+    .getAllByRole('status')
+    .find((status) => button.compareDocumentPosition(status) & SIDE_OF_BUTTON[side])
+
+  if (!region) {
+    throw new Error(`no status region ${side} the GitHub button`)
+  }
+
+  return region
 }
 
 describe('the report sheet', () => {
@@ -55,30 +72,31 @@ describe('the report sheet', () => {
     expect(await descriptionField()).toHaveValue(REPORT)
   })
 
-  it('offers ביטול before the tap, and סגירה with a note in the waiting status region after it', async () => {
+  it('offers ביטול before the tap, and סגירה with a note in the waiting status region below the button after it', async () => {
     vi.spyOn(window, 'open').mockReturnValue(null)
 
     await typeReport(REPORT)
 
     expect(await screen.findByText('ביטול')).toBeInTheDocument()
     expect(screen.queryByText('סגירה')).not.toBeInTheDocument()
-    expect(await sheetStatus()).toBeEmptyDOMElement()
+    expect(await statusRegion('below')).toBeEmptyDOMElement()
 
     await tapOpenInGitHub()
 
     expect(await screen.findByText('סגירה')).toBeInTheDocument()
     expect(screen.queryByText('ביטול')).not.toBeInTheDocument()
-    expect(await sheetStatus()).toHaveTextContent(OPENED_NOTE)
+    expect(await statusRegion('below')).toHaveTextContent(OPENED_NOTE)
+    expect(await statusRegion('above')).not.toHaveTextContent(OPENED_NOTE)
   })
 
-  it('says a long report will be cut before the tap, and stops saying so once it fits', async () => {
+  it('says above the button that a long report will be cut, and stops saying so once it fits', async () => {
     await typeReport('כתבתי דיווח ארוך מאוד '.repeat(150))
 
-    expect(await sheetStatus()).toHaveTextContent(TOO_LONG_NOTE)
+    expect(await statusRegion('above')).toHaveTextContent(TOO_LONG_NOTE)
 
     ionInput(await ionField('תיאור'), REPORT)
 
-    await waitFor(async () => expect(await sheetStatus()).toBeEmptyDOMElement())
+    await waitFor(async () => expect(await statusRegion('above')).toBeEmptyDOMElement())
   })
 
   it('opens GitHub again on a second tap', async () => {

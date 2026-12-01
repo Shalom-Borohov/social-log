@@ -20,7 +20,7 @@ import './tabs.css'
 
 function NewMeetupButton() {
   return (
-    <IonButton className="new-meetup-button" routerLink={useNewMeetupPath()} aria-label={COMMON_COPY.newMeetup}>
+    <IonButton slot="bottom" className="new-meetup-button ion-activatable-instant" routerLink={useNewMeetupPath()} aria-label={COMMON_COPY.newMeetup}>
       <IonIcon slot="icon-only" icon={add} aria-hidden="true" />
     </IonButton>
   )

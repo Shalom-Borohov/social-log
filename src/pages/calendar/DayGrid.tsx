@@ -40,7 +40,7 @@ function DayButton({ date, cell, future, selected, onSelect }: DayButtonProps) {
   return (
     <button
       type="button"
-      className={`calendar-day${bestRating === null ? '' : ` is-logged rating-${bestRating}`}`}
+      className={`calendar-day ion-activatable ion-activatable-instant${bestRating === null ? '' : ` is-logged rating-${bestRating}`}`}
       disabled={future}
       aria-pressed={selected}
       aria-label={dayCellLabel(date, cell)}

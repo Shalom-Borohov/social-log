@@ -20,6 +20,16 @@ import './appUpdate.css'
 
 const HALF_SHEET = { initialBreakpoint: 0.6, breakpoints: [0, 0.6, 1] }
 
+const IONIC_SHEET_HANDLE = '.modal-handle'
+
+function nameSheetHandle(event: CustomEvent) {
+  const modal = event.target
+
+  if (modal instanceof HTMLElement) {
+    modal.shadowRoot?.querySelector(IONIC_SHEET_HANDLE)?.setAttribute('aria-label', APP_UPDATE_COPY.resizeSheet)
+  }
+}
+
 interface WhatsNewSheetProps {
   isOpen: boolean
   releases: Release[]
@@ -49,7 +59,13 @@ export function WhatsNewSheet({ isOpen, releases, onClose }: WhatsNewSheetProps)
   const dialogLabel = useModalDialogLabel(APP_UPDATE_COPY.whatsNew)
 
   return (
-    <IonModal isOpen={isOpen} onDidDismiss={onClose} htmlAttributes={dialogLabel} {...HALF_SHEET}>
+    <IonModal
+      isOpen={isOpen}
+      onDidPresent={nameSheetHandle}
+      onDidDismiss={onClose}
+      htmlAttributes={dialogLabel}
+      {...HALF_SHEET}
+    >
       <IonHeader>
         <IonToolbar>
           <IonTitle>{APP_UPDATE_COPY.whatsNew}</IonTitle>
