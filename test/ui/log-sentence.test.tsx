@@ -27,6 +27,17 @@ describe('logging a new meetup', () => {
     expect(screen.queryByRole('button', { name: 'שמירה' })).not.toBeInTheDocument()
   })
 
+  it('puts ראיתי את on its own line on מתי, and only there', async () => {
+    renderAt('/log')
+
+    expect(await slot('מי')).toHaveAttribute('aria-current', 'step')
+    expect(document.querySelector('.log-line-held')).not.toBeInTheDocument()
+
+    await tapSlot('מתי')
+
+    await waitFor(() => expect(document.querySelector('.log-line-held')).toHaveTextContent('ראיתי את'))
+  })
+
   it('fills the sentence one slot at a time and saves the meetup', async () => {
     renderAt('/log')
 

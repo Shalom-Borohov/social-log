@@ -4,7 +4,7 @@ import { db } from '../../src/data/db'
 import { saveChoices } from '../../src/data/savedChoices'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
-import { ionElement } from '../helpers/ionic'
+import { expectElementsInOrder, ionElement } from '../helpers/ionic'
 import { fillRequiredSlots, findButton, pressed, tap, typeInto } from '../helpers/log'
 import { ACTIVITY_PRESETS, aPerson } from '../helpers/meetups'
 import { clickToastButton, toasts } from '../helpers/overlays'
@@ -159,15 +159,35 @@ describe('saved activities', () => {
     expect(await findButton('קפה')).toBeEnabled()
   })
 
-  it('offers עריכה only while a saved activity is left unpicked', async () => {
+  it('keeps עריכה in place, dimmed, while every saved activity is picked', async () => {
     for (const preset of ACTIVITY_PRESETS.slice(0, -1)) {
       await tap(preset)
     }
 
-    expect(await findButton('עריכה')).toBeInTheDocument()
+    expect(await findButton('עריכה')).toBeEnabled()
 
     await tap('הופעה/סרט')
 
-    expect(screen.queryByRole('button', { name: 'עריכה' })).not.toBeInTheDocument()
+    expect(await findButton('עריכה')).toBeDisabled()
+  })
+
+  it('puts פעילות אחרת above עריכה and the activity chips', async () => {
+    expectElementsInOrder([
+      await screen.findByLabelText('פעילות אחרת'),
+      await findButton('עריכה'),
+      await findButton('אוכל'),
+    ])
+  })
+
+  it('offers no עריכה once no activity is left to show', async () => {
+    await tap('עריכה')
+
+    for (const preset of ACTIVITY_PRESETS) {
+      await tap(`הסרה: ${preset}`)
+    }
+
+    await tap('סיום')
+
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'עריכה' })).not.toBeInTheDocument())
   })
 })

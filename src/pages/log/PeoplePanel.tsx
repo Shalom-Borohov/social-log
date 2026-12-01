@@ -125,7 +125,9 @@ export function PeoplePanel({
         </LabelledChipGroup>
       )}
       <CircleFilter circles={circles} selectedId={circle?.id} onSelect={setCircleId} />
-      {(anyUnpicked || editing) && <EditToggle editing={editing} onToggle={toggleEditing} />}
+      {(shownPeople.length > 0 || editing) && (
+        <EditToggle editing={editing} removable={anyUnpicked} onToggle={toggleEditing} />
+      )}
       <ChipGroup label={LOG_COPY.people}>
         {shownPeople.map((person) => {
           const picked = personIds.includes(person.id)

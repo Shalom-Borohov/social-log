@@ -33,7 +33,9 @@ export function ActivityChips({ activities, savedActivities, onChange }: Activit
 
   return (
     <>
-      {(unpickedSaved.length > 0 || editing) && <EditToggle editing={editing} onToggle={toggleEditing} />}
+      {(savedActivities.length > 0 || unsaved.length > 0 || editing) && (
+        <EditToggle editing={editing} removable={unpickedSaved.length > 0} onToggle={toggleEditing} />
+      )}
       <ChipGroup label={LOG_COPY.activities}>
         {savedActivities.map((saved) =>
           editing && unpickedSaved.includes(saved) ? (
