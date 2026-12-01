@@ -28,6 +28,7 @@ interface FriendsOrbitProps {
   meetups: Meetup[]
   today: string
   onOpen: (personId: string) => void
+  onOpenAll: () => void
 }
 
 function NoFamilyYet() {
@@ -39,7 +40,7 @@ function NoFamilyYet() {
   )
 }
 
-function FriendsOrbit({ tab, people, meetups, today, onOpen }: FriendsOrbitProps) {
+function FriendsOrbit({ tab, people, meetups, today, onOpen, onOpenAll }: FriendsOrbitProps) {
   if (tab === 'family' && people.length === 0) {
     return <NoFamilyYet />
   }
@@ -53,7 +54,7 @@ function FriendsOrbit({ tab, people, meetups, today, onOpen }: FriendsOrbitProps
 
   return (
     <>
-      <OrbitField orbit={orbit} overdueId={overdue?.person.id} onOpen={onOpen} />
+      <OrbitField orbit={orbit} overdueId={overdue?.person.id} onOpen={onOpen} onOpenAll={onOpenAll} />
       {overdue && (
         <NudgeCard
           person={overdue.person}
@@ -98,6 +99,7 @@ export function FriendsPage({ tab }: { tab: PeopleTab }) {
             meetups={meetups}
             today={today}
             onOpen={(personId) => router.push(personPath(tab, personId))}
+            onOpenAll={() => router.push(allPeoplePath(tab))}
           />
         )}
       </IonContent>
