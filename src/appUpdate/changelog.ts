@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.11.5',
+    features: [],
+    fixes: ['במסלול החברים העיגולים לא עולים זה על זה גם כשיש הרבה אנשים, והתוויות של הטבעות תמיד גלויות'],
+  },
+  {
     version: '1.11.4',
     features: [],
     fixes: [

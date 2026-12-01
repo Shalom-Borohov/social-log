@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
 import { store, TODAY_AT_TEN } from '../helpers/friends'
@@ -29,6 +29,7 @@ const storeEveryone = () =>
 
 describe('the friends orbit', () => {
   beforeEach(resetDb)
+  afterEach(() => vi.unstubAllGlobals())
   freezeDate(TODAY_AT_TEN)
 
   it('explains what the distance from the centre means', async () => {
@@ -69,6 +70,32 @@ describe('the friends orbit', () => {
     fireEvent.click(await screen.findByText('כולם'))
 
     await waitFor(() => expect(currentPath()).toBe('/tabs/friends/all'))
+  })
+
+  it('on the narrowest iPhone, folds a crowd seen this week into one circle that opens the list of everyone', async () => {
+    vi.stubGlobal('innerWidth', 375)
+    const crowd = Array.from({ length: 15 }, (_, slot) => aPerson({ id: `friend-${slot}`, name: `חבר ${slot}` }))
+    await store({ people: crowd, meetups: [aMeetup({ date: '2026-11-07', personIds: crowd.map(({ id }) => id) })] })
+    renderAt(FRIENDS)
+
+    const more = await screen.findByRole('button', { name: 'עוד 5 שראית השבוע, ברשימת כולם' })
+
+    expect(more).toHaveTextContent('עוד 5')
+    fireEvent.click(more)
+
+    await waitFor(() => expect(currentPath()).toBe('/tabs/friends/all'))
+  })
+
+  it('lays the orbit out again when the window narrows', async () => {
+    const crowd = Array.from({ length: 15 }, (_, slot) => aPerson({ id: `friend-${slot}`, name: `חבר ${slot}` }))
+    await store({ people: crowd, meetups: [aMeetup({ date: '2026-11-07', personIds: crowd.map(({ id }) => id) })] })
+    renderAt(FRIENDS)
+
+    expect(await screen.findByRole('button', { name: /^חבר 14,/ })).toBeInTheDocument()
+    vi.stubGlobal('innerWidth', 375)
+    fireEvent(window, new Event('resize'))
+
+    expect(await screen.findByRole('button', { name: 'עוד 5 שראית השבוע, ברשימת כולם' })).toBeInTheDocument()
   })
 
   it('nudges about the friend most overdue against your usual gap, with the last meetup', async () => {

@@ -1,4 +1,5 @@
 import type { PeopleTab } from '../../domain/circles'
+import type { Ring } from '../../domain/orbit'
 
 export const FRIENDS_COPY = {
   orbitTitle: 'מי קרוב אליך עכשיו',
@@ -6,6 +7,12 @@ export const FRIENDS_COPY = {
   everyone: 'כולם',
   me: 'אני',
   ringLabels: ['השבוע', 'החודש', 'מזמן'],
+  more: (count: number) => `עוד ${count}`,
+  moreLabel: {
+    0: (count: number) => `עוד ${count} שראית השבוע, ברשימת כולם`,
+    1: (count: number) => `עוד ${count} שראית החודש, ברשימת כולם`,
+    2: (count: number) => `עוד ${count} שלא ראית מזמן, ברשימת כולם`,
+  } satisfies Record<Ring, (count: number) => string>,
   emptyOrbit: {
     friends: 'כאן יופיעו החברים אחרי המפגש הראשון',
     family: 'כאן יופיעו בני המשפחה אחרי המפגש הראשון',
