@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.12.0',
+    features: ['הודעות וכפתור ביטול מופיעים בתחתית המסך', 'אפשר להחליק הודעה למטה כדי לסגור אותה'],
+    fixes: [],
+  },
+  {
     version: '1.11.4',
     features: [],
     fixes: [
