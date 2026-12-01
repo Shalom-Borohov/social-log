@@ -55,7 +55,7 @@
 
 .orbit-person {
   box-sizing: border-box;
-  padding: 0 4px;
+  padding: 0 0.2em;
   overflow: hidden;
   border: 1.5px solid var(--app-outline);
   border-radius: 50%;
@@ -70,6 +70,22 @@
 .orbit-person-overdue {
   border: 3.5px solid var(--app-ink);
   font-weight: 800;
+}
+
+.orbit-name {
+  display: block;
+  overflow: hidden;
+  font-size: 0.8125em;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+}
+
+.orbit-name-rest {
+  font-weight: 500;
+}
+
+.orbit-person-overdue .orbit-name:not(.orbit-name-rest) {
+  font-weight: 700;
 }
 
 .orbit-more {

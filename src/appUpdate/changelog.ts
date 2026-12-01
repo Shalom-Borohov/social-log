@@ -2,8 +2,13 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.12.0',
+    version: '1.13.0',
     features: ['הודעות וכפתור ביטול מופיעים בתחתית המסך', 'אפשר להחליק הודעה למטה כדי לסגור אותה'],
+    fixes: [],
+  },
+  {
+    version: '1.12.0',
+    features: ['במסלול המילה הראשונה בשם מופיעה מעל שאר השם, כך ששני אנשים עם אותו שם פרטי נראים שונה'],
     fixes: [],
   },
   {
