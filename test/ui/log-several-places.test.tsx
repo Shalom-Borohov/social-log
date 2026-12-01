@@ -64,6 +64,16 @@ describe('several places', () => {
     await waitFor(async () => expect(await storedMeetup()).toEqual(expect.objectContaining({ place: 'בים', laterPlaces: ['בטיילת'] })))
   })
 
+  it('keeps עריכה in place, dimmed, while every saved place is picked', async () => {
+    await pickThenComeBack('בטיילת')
+
+    expect(await findButton('עריכה')).toBeEnabled()
+
+    await tap('בים')
+
+    expect(await findButton('עריכה')).toBeDisabled()
+  })
+
   it('takes a place out when it is tapped again, and needs one to move on', async () => {
     await pickThenComeBack('בטיילת')
 
@@ -175,5 +185,23 @@ describe('editing a meetup with several places', () => {
 
     await waitFor(async () => expect(await storedMeetup()).not.toHaveProperty('laterPlaces'))
     expect(await storedMeetup()).toEqual(expect.objectContaining({ place: 'בטיילת' }))
+  })
+})
+
+describe('a typed place before any place is saved', () => {
+  beforeEach(async () => {
+    await resetDb()
+    await db.people.put(aPerson({ id: 'tamar', name: 'תמר' }))
+  })
+  freezeDate(new Date(2026, 10, 8, 10).getTime())
+
+  it('shows עריכה, dimmed, above its chip before it is saved', async () => {
+    await openPlace()
+    await typeInto('מקום', 'בטיילת')
+    await submitPlace()
+    await tapSlot('איפה')
+
+    expect(await findButton('שמירת „בטיילת” לפעם הבאה')).toBeInTheDocument()
+    expect(await findButton('עריכה')).toBeDisabled()
   })
 })

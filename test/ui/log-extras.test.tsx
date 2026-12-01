@@ -4,7 +4,7 @@ import { db } from '../../src/data/db'
 import { saveChoices } from '../../src/data/savedChoices'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
-import { fillRequiredSlots, findButton, tap, typeInto } from '../helpers/log'
+import { fillRequiredSlots, findButton, tap, tapSlot, typeInto } from '../helpers/log'
 import { aMeetup, aPerson } from '../helpers/meetups'
 import { currentPath, renderAt } from '../helpers/renderAt'
 
@@ -32,6 +32,17 @@ describe('the extras', () => {
   })
   freezeDate(new Date(2026, 10, 8, 10).getTime())
 
+  it('keeps the sentence’s activities line ready on the last step, and only there', async () => {
+    await openExtras()
+
+    await waitFor(() => expect(document.querySelector('.log-sentence-extras')).toBeInTheDocument())
+    expect(document.querySelector('.log-sentence-extras')).toBeEmptyDOMElement()
+
+    await tapSlot('מי')
+
+    await waitFor(() => expect(document.querySelector('.log-sentence-extras')).not.toBeInTheDocument())
+  })
+
   it('offers the saved activities, then this meetup’s unsaved ones, but not other meetups’ unsaved ones', async () => {
     await saveChoices('activity', ['סנובורד'])
     await db.meetups.bulkPut([
@@ -41,17 +52,19 @@ describe('the extras', () => {
 
     renderAt('/log/this')
 
-    expect(await activityChips()).toEqual([
-      'אוכל',
-      'קפה',
-      'הליכה',
-      'בבית',
-      'ספורט',
-      'הופעה/סרט',
-      'סנובורד',
-      'שש-בש',
-      'פינג פונג',
-    ])
+    await waitFor(async () =>
+      expect(await activityChips()).toEqual([
+        'אוכל',
+        'קפה',
+        'הליכה',
+        'בבית',
+        'ספורט',
+        'הופעה/סרט',
+        'סנובורד',
+        'שש-בש',
+        'פינג פונג',
+      ]),
+    )
   })
 
   it('saves several activities, who initiated and a note, and extends the sentence', async () => {

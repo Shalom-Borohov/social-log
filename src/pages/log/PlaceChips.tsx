@@ -26,7 +26,9 @@ export function PlaceChips({ places, savedPlaces, onTap }: PlaceChipsProps) {
 
   return (
     <>
-      {(unpickedSaved.length > 0 || editing) && <EditToggle editing={editing} onToggle={toggleEditing} />}
+      {(savedPlaces.length > 0 || unsaved.length > 0 || editing) && (
+        <EditToggle editing={editing} removable={unpickedSaved.length > 0} onToggle={toggleEditing} />
+      )}
       {(savedPlaces.length > 0 || unsaved.length > 0) && (
         <ChipGroup label={LOG_COPY.savedPlaces}>
           {savedPlaces.map((saved) =>

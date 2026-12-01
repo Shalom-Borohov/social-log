@@ -2,6 +2,15 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.11.3',
+    features: [],
+    fixes: [
+      'מה שנוגעים בו ברישום מפגש כבר לא קופץ ממקומו',
+      'השדה להוספת פעילות נמצא מעל הרשימה',
+      'כפתור העריכה נשאר במקומו גם כשהכול נבחר',
+    ],
+  },
+  {
     version: '1.11.2',
     features: [],
     fixes: [
