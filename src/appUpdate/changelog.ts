@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.12.0',
+    features: ['במסלול המילה הראשונה בשם מופיעה מעל שאר השם, כך ששני אנשים עם אותו שם פרטי נראים שונה'],
+    fixes: [],
+  },
+  {
     version: '1.11.5',
     features: [],
     fixes: ['במסלול החברים העיגולים לא עולים זה על זה גם כשיש הרבה אנשים, והתוויות של הטבעות תמיד גלויות'],

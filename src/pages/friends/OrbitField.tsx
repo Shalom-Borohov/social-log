@@ -14,6 +14,14 @@ const BASE_FONT_PX = 16
 
 const LABEL_FONT_PX = 15
 
+const NAME_LINE_BREAK = /\s+/
+
+function nameLines(name: string): string[] {
+  const [firstWord, ...restOfName] = name.trim().split(NAME_LINE_BREAK)
+
+  return restOfName.length === 0 ? [firstWord] : [firstWord, restOfName.join(' ')]
+}
+
 function subscribeToResize(onResize: () => void) {
   window.addEventListener('resize', onResize)
 
@@ -72,7 +80,11 @@ export function OrbitField({ orbit, overdueId, onOpen, onOpenAll }: OrbitFieldPr
             aria-label={FRIENDS_COPY.personWithSince(spot.entry.person.name, agoLabel(spot.entry.daysSince))}
             onClick={() => onOpen(spot.entry.person.id)}
           >
-            {spot.entry.person.name}
+            {nameLines(spot.entry.person.name).map((line, lineIndex) => (
+              <span key={lineIndex} className={lineIndex === 0 ? 'orbit-name' : 'orbit-name orbit-name-rest'}>
+                {line}
+              </span>
+            ))}
           </button>
         ) : (
           <button
@@ -83,7 +95,7 @@ export function OrbitField({ orbit, overdueId, onOpen, onOpenAll }: OrbitFieldPr
             aria-label={FRIENDS_COPY.moreLabel[spot.ring](spot.count)}
             onClick={onOpenAll}
           >
-            {FRIENDS_COPY.more(spot.count)}
+            <span className="orbit-name">{FRIENDS_COPY.more(spot.count)}</span>
           </button>
         ),
       )}

@@ -72,6 +72,28 @@ describe('the friends orbit', () => {
     await waitFor(() => expect(currentPath()).toBe('/tabs/friends/all'))
   })
 
+  it('shows the first word over the rest of the name, so namesakes look different', async () => {
+    const namesakes = [
+      aPerson({ id: 'avigail-cohen', name: 'אביגיל כהן' }),
+      aPerson({ id: 'avigail-levi', name: 'אביגיל לוי' }),
+      noam,
+      aPerson({ id: 'batsheva', name: 'בת שבע כהן' }),
+      aPerson({ id: 'restored', name: 'רותם  גל' }),
+    ]
+
+    await store({ people: namesakes, meetups: [aMeetup({ date: '2026-11-05', personIds: namesakes.map(({ id }) => id) })] })
+    renderAt(FRIENDS)
+
+    const linesOf = async (name: string) =>
+      Array.from((await screen.findByRole('button', { name })).querySelectorAll('.orbit-name'), (line) => line.textContent)
+
+    expect(await linesOf('אביגיל כהן, לפני 3 ימים')).toEqual(['אביגיל', 'כהן'])
+    expect(await linesOf('אביגיל לוי, לפני 3 ימים')).toEqual(['אביגיל', 'לוי'])
+    expect(await linesOf('נועם, לפני 3 ימים')).toEqual(['נועם'])
+    expect(await linesOf('בת שבע כהן, לפני 3 ימים')).toEqual(['בת', 'שבע כהן'])
+    expect(await linesOf('רותם גל, לפני 3 ימים')).toEqual(['רותם', 'גל'])
+  })
+
   it('on the narrowest iPhone, folds a crowd seen this week into one circle that opens the list of everyone', async () => {
     vi.stubGlobal('innerWidth', 375)
     const crowd = Array.from({ length: 15 }, (_, slot) => aPerson({ id: `friend-${slot}`, name: `חבר ${slot}` }))
