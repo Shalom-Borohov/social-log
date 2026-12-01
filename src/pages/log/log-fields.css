@@ -131,6 +131,10 @@
   font-weight: 500;
 }
 
+.log-edit-toggle:disabled {
+  opacity: 0.4;
+}
+
 .log-chip-remove {
   display: inline-flex;
   align-items: center;

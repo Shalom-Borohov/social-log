@@ -59,6 +59,8 @@ function extrasText({ activities, initiator }: DraftFields): string {
 export function Sentence(props: SentenceProps) {
   const texts = slotTexts(props)
   const extras = extrasText(props.draft)
+  const holdDateLine = props.step === 'date'
+  const holdExtrasLine = props.step === 'extras'
 
   const slotButton = (slot: Slot) => (
     <SlotButton slot={slot} text={texts[slot]} step={props.step} onOpen={props.onOpen} />
@@ -67,7 +69,7 @@ export function Sentence(props: SentenceProps) {
   return (
     <div className="log-sentence">
       <h1>
-        <span className="log-line">
+        <span className={holdDateLine ? 'log-line log-line-held' : 'log-line'}>
           {slotButton('date')}
           {LOG_COPY.sawWord}
         </span>
@@ -82,7 +84,11 @@ export function Sentence(props: SentenceProps) {
           {slotButton('rating')}
         </span>
       </h1>
-      {extras !== '' && <p className="log-sentence-extras">{extras}</p>}
+      {holdExtrasLine ? (
+        <p className="log-sentence-extras log-sentence-extras-held">{extras}</p>
+      ) : (
+        extras !== '' && <p className="log-sentence-extras">{extras}</p>
+      )}
     </div>
   )
 }

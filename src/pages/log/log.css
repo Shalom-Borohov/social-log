@@ -92,11 +92,24 @@
   font-weight: 500;
 }
 
+.log-line-held {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.log-sentence-extras-held {
+  height: 1lh;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .log-panel {
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
   gap: 14px;
-  margin: auto 8px 0;
+  margin: 0 8px;
   padding: 20px var(--log-panel-padding) var(--log-panel-padding);
   border-radius: var(--log-panel-radius);
   background: var(--app-surface);
@@ -116,6 +129,7 @@
 .log-panel-body {
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
   gap: 14px;
 }
 

@@ -57,12 +57,12 @@ export function ExtrasPanel({ extras, savedActivities, saving, onChange, onSave,
 
   return (
     <Panel heading={LOG_COPY.panelHeadings.extras} action={actions}>
+      <AddField label={LOG_COPY.otherActivity} value={newActivity} onChange={setNewActivity} onAdd={addNewActivity} />
       <ActivityChips
         activities={activities}
         savedActivities={savedActivities}
         onChange={(activities) => onChange({ activities })}
       />
-      <AddField label={LOG_COPY.otherActivity} value={newActivity} onChange={setNewActivity} onAdd={addNewActivity} />
       <div className="log-segmented" role="group" aria-label={LOG_COPY.initiator}>
         <span className="log-segmented-label">{LOG_COPY.initiator}</span>
         {INITIATORS.map((option) => (

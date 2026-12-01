@@ -51,12 +51,13 @@ export function RemoveChip({ label, removeLabel, onRemove }: RemoveChipProps) {
 
 interface EditToggleProps {
   editing: boolean
+  removable: boolean
   onToggle: () => void
 }
 
-export function EditToggle({ editing, onToggle }: EditToggleProps) {
+export function EditToggle({ editing, removable, onToggle }: EditToggleProps) {
   return (
-    <button type="button" className="log-edit-toggle" onClick={onToggle}>
+    <button type="button" className="log-edit-toggle" disabled={!editing && !removable} onClick={onToggle}>
       {editing ? LOG_COPY.doneEditing : LOG_COPY.edit}
     </button>
   )

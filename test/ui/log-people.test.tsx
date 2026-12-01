@@ -277,16 +277,20 @@ describe('מי', () => {
     expect((await db.circles.get('work'))?.memberIds).toEqual(['tamar', 'noam'])
   })
 
-  it('offers עריכה only while someone is left unpicked', async () => {
+  it('keeps עריכה in place, dimmed, while everyone shown is picked', async () => {
     renderAt('/log')
     await tap('תמר')
     await tap('מאיה')
 
-    expect(await findButton('עריכה')).not.toHaveAttribute('aria-pressed')
+    expect(await findButton('עריכה')).toBeEnabled()
 
     await tap('נועם')
 
-    expect(screen.queryByRole('button', { name: 'עריכה' })).not.toBeInTheDocument()
+    expect(await findButton('עריכה')).toBeDisabled()
+
+    await tap('נועם')
+
+    expect(await findButton('עריכה')).toBeEnabled()
   })
 
   it('keeps סיום after the last unpicked person is hidden, and unlocks the picked chips with it', async () => {
