@@ -58,3 +58,13 @@ describe('the list of everyone', () => {
     expect(await ionElement('ion-back-button')).toHaveAttribute('text', 'חברים')
   })
 })
+
+describe('the list of everyone with nobody in the tab', () => {
+  beforeEach(resetDb)
+
+  it('shows the tab’s empty text instead of an empty list', async () => {
+    renderAt(ALL_FRIENDS)
+
+    expect(await screen.findByText('כאן יופיעו החברים אחרי המפגש הראשון')).toBeInTheDocument()
+  })
+})
