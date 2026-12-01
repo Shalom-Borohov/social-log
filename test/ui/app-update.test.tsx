@@ -29,6 +29,12 @@ describe('a new version of the app', () => {
     expect(await screen.findByText(READY)).toBeInTheDocument()
   })
 
+  it('keeps messages above the bar while it shows', async () => {
+    renderAt('/tabs/calendar')
+
+    expect((await screen.findByText(READY)).closest('.update-bar')).toHaveAttribute('data-toast-anchor')
+  })
+
   it('hides the dismiss icon from screen readers', async () => {
     renderAt('/tabs/calendar')
 

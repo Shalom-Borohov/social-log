@@ -1,0 +1,8 @@
+ion-toast {
+  --background: var(--app-ink);
+  --color: var(--app-on-ink);
+  --button-color: var(--app-on-ink);
+  --border-radius: var(--radius-pill);
+  --start: var(--tab-bar-inset);
+  --end: var(--tab-bar-inset);
+}

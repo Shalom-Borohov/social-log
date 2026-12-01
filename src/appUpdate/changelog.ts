@@ -2,8 +2,13 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.13.0',
+    version: '1.14.0',
     features: ['היום מסומן בלוח השנה, ושמות החודשים כתובים בו'],
+    fixes: [],
+  },
+  {
+    version: '1.13.0',
+    features: ['הודעות וכפתור ביטול מופיעים בתחתית המסך', 'אפשר להחליק הודעה למטה כדי לסגור אותה'],
     fixes: [],
   },
   {
