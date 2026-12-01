@@ -18,6 +18,15 @@ describe('rollingWeeks', () => {
     expect(range.isFuture('2026-11-05')).toBe(true)
   })
 
+  it('knows today only on the page that holds it', () => {
+    const thisPage = rollingWeeks('2026-11-05', 0)
+    const previousPage = rollingWeeks('2026-11-05', 1)
+
+    expect(thisPage.isToday('2026-11-05')).toBe(true)
+    expect(thisPage.isToday('2026-11-04')).toBe(false)
+    expect(previousPage.days.some(previousPage.isToday)).toBe(false)
+  })
+
   it('steps back 5 weeks per page', () => {
     const range = rollingWeeks('2026-11-07', 1)
 

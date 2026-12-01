@@ -141,6 +141,20 @@ Personal iPhone PWA for logging meetups with friends: who, when, where, how long
     - **Otherwise a message keeps its place** until it goes, also if the update bar comes or goes meanwhile.
     - **Look:** an ink pill (dark with light text, pale with dark text in dark mode, like the selected tab and the +), 16px from the screen's sides like the tab bar and update bar (55).
     - Why: issue #63. At the top, ביטול was in the corner hardest to reach one-handed and covered the back button and the title. The owner chose to cover the step's button rather than the lowest chips, on the last step too once the browser showed that a message above שמירה covered the last activity row and אני/הם, and the ink pill over Ionic's grey, which read as one more chip next to the panel.
+63. **Today and month names on the calendar (added 2026-12-01, clarifies 6, 7 and 14; #66):**
+    - **Today:** a thin ring around today's number, with the digits bold. The ring is the number's colour, so it shows on an empty day and on every rating: on an empty day the number and ring are ink rather than muted, and a rated today keeps its rating's text colour. The selected day keeps its tile ring.
+    - **Spoken:** today's label adds היום after the date: "יום שלישי 1.12, היום, אין מפגשים".
+    - **Months:** every 1st and the first day shown carry the short month name (ינו׳ … דצמ׳) in the top-right corner, across from the count. The name isn't spoken, since the date already says the month.
+    - **Today is the 1st:** the ring wins, and that cell shows no month name that day.
+    - **Making room:** a cell is 52px tall and about 44px wide on a 375px phone (46px on a 390px phone), so three cases sit a little differently from their row.
+      - A logged today's dots sit under the ring, about 3.5px below the dots of other days in the row; its number stays level.
+      - A day with a month name moves its number and dots 2px down, so the ק of אוק׳ and the ץ of מרץ clear the number.
+      - Today with 2+ meetups moves its ring, number and dots 4px down, so the ring clears the count.
+    - Why: issue #66. The grid ran 1…30 then 1…5 with no month and no today, so finding today and a month's end took a moment.
+      - The owner chose a ring over a filled disc and over the word היום.
+      - They put the name in the corner so the number stays centred, and also on the first day shown so no day on a page is left without a month.
+      - A cell has no room for the name, the ring and the dots together. The owner kept today's number level and dropped the name for that one day, over pushing the number down or making every row taller.
+      - The two small nudges came from measuring the cells on a 375px phone. The owner kept 52px rows and the count over taller rows, over a smaller ring, and over leaving the count out.
 
 ## Assumptions (accepted by the user)
 

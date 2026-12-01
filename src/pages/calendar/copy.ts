@@ -16,4 +16,5 @@ export const CALENDAR_COPY = {
   meetupDetails: (place: string, duration: string) => [place, duration].join(FORMAT_COPY.listSeparator),
   noMeetupsThatDay: 'אין מפגשים ביום הזה',
   noMeetupsYet: 'עדיין לא נרשמו מפגשים. מפגש חדש נרשם בכפתור +',
+  monthNames: ['ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'],
 } as const
