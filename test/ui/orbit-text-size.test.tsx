@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
@@ -61,6 +61,7 @@ describe('the orbit and the iPhone text size', () => {
     renderAt(FRIENDS)
 
     expect(await screen.findByRole('button', { name: NOAM_THIS_WEEK })).toHaveStyle({ width: '56px' })
+    await waitFor(() => expect(connectedObservers.size).toBeGreaterThan(0))
     setRootFontPx(21)
     act(() => textSizeChanged())
 
