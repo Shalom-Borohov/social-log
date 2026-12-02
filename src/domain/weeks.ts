@@ -9,6 +9,7 @@ export interface WeeksRange {
   from: string
   to: string
   isFuture: (date: string) => boolean
+  isToday: (date: string) => boolean
 }
 
 export function rollingWeeks(today: string, pagesBack: number): WeeksRange {
@@ -20,5 +21,6 @@ export function rollingWeeks(today: string, pagesBack: number): WeeksRange {
     from,
     to: lastSaturday,
     isFuture: (date) => date > today,
+    isToday: (date) => date === today,
   }
 }

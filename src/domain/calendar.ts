@@ -1,5 +1,7 @@
-import { MINUTES_PER_HOUR } from './logicalDay'
+import { MINUTES_PER_HOUR, parseIsoDate } from './logicalDay'
 import { GREAT, type Meetup, type Rating } from './types'
+
+const FIRST_OF_MONTH = 1
 
 export interface DayCell {
   bestRating: Rating | null
@@ -39,4 +41,8 @@ export function rangeStats(meetups: Meetup[], from: string, to: string): RangeSt
     great: inRange.filter((meetup) => meetup.rating === GREAT).length,
     hours: minutes / MINUTES_PER_HOUR,
   }
+}
+
+export function carriesMonthName(date: string, firstShownDay: string): boolean {
+  return date === firstShownDay || parseIsoDate(date).getDate() === FIRST_OF_MONTH
 }

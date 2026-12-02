@@ -1,6 +1,7 @@
 import { IonButton, IonIcon, IonLabel } from '@ionic/react'
 import { close } from 'ionicons/icons'
 import { useEffect, useState } from 'react'
+import { TOAST_ANCHOR } from '../hooks/toastAnchor'
 import { APP_UPDATE_COPY } from './copy'
 import { useAppUpdate } from './useAppUpdate'
 import './appUpdate.css'
@@ -26,7 +27,7 @@ export function UpdateBar() {
   }
 
   return (
-    <div slot="bottom" className="update-bar">
+    <div slot="bottom" className="update-bar" {...TOAST_ANCHOR}>
       <IonButton fill="clear" className="update-bar-dismiss" aria-label={APP_UPDATE_COPY.dismissUpdate} onClick={() => setDismissed(true)}>
         <IonIcon slot="icon-only" icon={close} aria-hidden="true" />
       </IonButton>

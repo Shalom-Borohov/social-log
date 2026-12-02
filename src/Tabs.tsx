@@ -5,6 +5,7 @@ import { UpdateBar } from './appUpdate/UpdateBar'
 import { useWhatsNew } from './appUpdate/useWhatsNew'
 import { WhatsNewSheet } from './appUpdate/WhatsNewSheet'
 import { COMMON_COPY } from './copy/common'
+import { TOAST_ANCHOR } from './hooks/toastAnchor'
 import { CALENDAR_PATH, FAMILY_PATH, FRIENDS_PATH } from './navigation/paths'
 import { CalendarPage } from './pages/calendar/CalendarPage'
 import { TappedDayProvider } from './pages/calendar/TappedDayProvider'
@@ -47,7 +48,7 @@ export function Tabs() {
           <Route index element={<Navigate to="calendar" replace />} />
         </IonRouterOutlet>
         <UpdateBar />
-        <IonTabBar slot="bottom" className="pill-tab-bar">
+        <IonTabBar slot="bottom" className="pill-tab-bar" {...TOAST_ANCHOR}>
           <IonTabButton tab="calendar" href={CALENDAR_PATH}>
             <IonLabel>{COMMON_COPY.calendar}</IonLabel>
           </IonTabButton>

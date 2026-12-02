@@ -1,8 +1,11 @@
+:root {
+  --tab-bar-inset: 16px;
+}
+
 ion-tabs {
   --tab-bar-height: 60px;
   --tab-bar-gap: 8px;
   --tab-bar-padding: 5px;
-  --tab-bar-inset: 16px;
   --tab-bar-bottom: max(var(--tab-bar-inset), env(safe-area-inset-bottom));
   --new-meetup-size: 60px;
 }

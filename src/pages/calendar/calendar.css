@@ -47,6 +47,28 @@
   opacity: 0.5;
 }
 
+.calendar-day.is-today:not(.is-logged) {
+  color: var(--app-ink);
+  font-weight: 700;
+}
+
+.calendar-day.is-today .calendar-day-number {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.calendar-day.is-today.has-count {
+  padding-block-start: 8px;
+}
+
+.calendar-day.has-month {
+  padding-block-start: 4px;
+}
+
 .calendar-day.is-logged {
   background: var(--rating);
   color: var(--rating-text);
@@ -72,12 +94,21 @@
   outline-offset: 2px;
 }
 
-.calendar-day-count {
+.calendar-day-count,
+.calendar-day-month {
   position: absolute;
   top: 4px;
-  inset-inline-end: 6px;
   font-size: 0.6875rem;
+}
+
+.calendar-day-count {
+  inset-inline-end: 6px;
   font-weight: 700;
+}
+
+.calendar-day-month {
+  inset-inline-start: 6px;
+  font-weight: 600;
 }
 
 .calendar-quiet {
