@@ -13,7 +13,7 @@
 .orbit-field {
   position: relative;
   aspect-ratio: 1;
-  margin: 44px auto 40px;
+  margin: calc(44px + var(--orbit-circle-growth, 0px)) auto calc(40px + var(--orbit-circle-growth, 0px));
 }
 
 .orbit-ring,
@@ -49,8 +49,14 @@
   border-radius: 50%;
   background: var(--app-ink);
   color: var(--app-on-ink);
-  font-size: 1.125rem;
   font-weight: 700;
+}
+
+.orbit-text-probe {
+  position: absolute;
+  width: 1rem;
+  height: 0;
+  visibility: hidden;
 }
 
 .orbit-person {

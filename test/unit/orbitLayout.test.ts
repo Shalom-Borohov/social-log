@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { orbitLayout } from '../../src/domain/orbitLayout'
-import { crowd, NARROWEST_FIELD, overlaps } from '../helpers/orbitGeometry'
+import { crowd, IPHONE_SE_WIDTH, overlaps } from '../helpers/orbitGeometry'
 
-const layoutOf = (counts: [number, number, number], overdueId?: string) => orbitLayout(crowd(counts), overdueId, NARROWEST_FIELD, 1)
+const layoutOf = (counts: [number, number, number], overdueId?: string) => orbitLayout(crowd(counts), overdueId, IPHONE_SE_WIDTH, 1)
 
 describe('orbitLayout', () => {
   it('keeps seven people seen this week apart at full size on the narrowest iPhone', () => {
     const layout = layoutOf([7, 0, 0])
 
-    expect(overlaps(layout, NARROWEST_FIELD)).toEqual([])
+    expect(overlaps(layout, IPHONE_SE_WIDTH)).toEqual([])
     expect(layout.personSize).toBe(56)
     expect(layout.spots).toHaveLength(7)
   })
@@ -20,7 +20,7 @@ describe('orbitLayout', () => {
       for (let middle = 0; inner + middle <= 15; middle++) {
         for (let outer = 0; inner + middle + outer <= 15; outer++) {
           const layout = layoutOf([inner, middle, outer])
-          const found = overlaps(layout, NARROWEST_FIELD)
+          const found = overlaps(layout, IPHONE_SE_WIDTH)
           const folds = layout.spots.flatMap((spot) => (spot.kind === 'more' ? [spot.count] : []))
           const people = layout.spots.filter((spot) => spot.kind === 'person').length
 
@@ -56,14 +56,14 @@ describe('orbitLayout', () => {
   })
 
   it('still lays out a crowded orbit at the largest text size on a narrow, zoomed phone', () => {
-    const layout = orbitLayout(crowd([12, 2, 1]), undefined, 264, 3.3)
+    const layout = orbitLayout(crowd([12, 2, 1]), undefined, 320, 3.3)
 
-    expect(layout.labelScale).toBeLessThan(3.3)
+    expect(layout.orbitTextScale).toBeLessThan(3.3)
     expect(layout.spots.every((spot) => Number.isFinite(spot.left) && Number.isFinite(spot.top))).toBe(true)
   })
 
   it('keeps the overdue person on a ring folded down to its last two spots', () => {
-    const shown = orbitLayout(crowd([12, 2, 1]), 'ring0-11', 264, 3.3).spots.flatMap((spot) => (spot.kind === 'person' ? [spot.entry.person.id] : []))
+    const shown = orbitLayout(crowd([12, 2, 1]), 'ring0-11', 320, 3.3).spots.flatMap((spot) => (spot.kind === 'person' ? [spot.entry.person.id] : []))
 
     expect(shown).toContain('ring0-11')
   })

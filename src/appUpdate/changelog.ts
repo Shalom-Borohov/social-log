@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.13.0',
+    features: ['במסלול העיגולים גדלים עם גודל הטקסט באייפון, כך שהשמות נשארים שלמים'],
+    fixes: [],
+  },
+  {
     version: '1.12.0',
     features: ['במסלול המילה הראשונה בשם מופיעה מעל שאר השם, כך ששני אנשים עם אותו שם פרטי נראים שונה'],
     fixes: [],
