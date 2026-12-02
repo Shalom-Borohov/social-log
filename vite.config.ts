@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => ({
     __APP_VERSION__: JSON.stringify(packageJson.version),
     __APP_BUILT_AT__: JSON.stringify(new Date().toISOString()),
   },
-  resolve: mode === 'test' ? { conditions: ['browser'] } : {},
+  resolve: mode === 'test' ? { conditions: ['browser'], alias: [{ find: /^react-router-dom$/, replacement: 'react-router' }] } : {},
   plugins: [
     react(),
     VitePWA({

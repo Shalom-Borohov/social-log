@@ -2,6 +2,11 @@ import type { Release } from './releases'
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.15.0',
+    features: ['במסלול העיגולים גדלים עם גודל הטקסט באייפון, כך שהשמות נשארים שלמים'],
+    fixes: [],
+  },
+  {
     version: '1.14.0',
     features: ['היום מסומן בלוח השנה, ושמות החודשים כתובים בו'],
     fixes: [],
